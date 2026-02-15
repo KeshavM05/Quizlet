@@ -4,78 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MREN 318 Quizlet</title>
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
 
     <!-- Markdown and Math Rendering Libraries -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --secondary: #7c3aed; /* Purple for AI */
-            --bg: #f3f4f6;
-            --card-bg: #ffffff;
+            --primary: #6366f1; /* Indigo 500 */
+            --primary-dark: #4338ca; /* Indigo 700 */
+            --secondary: #ec4899; /* Pink 500 */
+            --accent: #8b5cf6; /* Violet 500 */
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
             --text: #1f2937;
+            --text-light: #6b7280;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        .dark-mode {
+            --bg-gradient: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            --card-bg: rgba(31, 41, 55, 0.7);
+            --text: #f3f4f6;
+            --text-light: #9ca3af;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Outfit', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: var(--bg);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text);
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            transition: color 0.3s;
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: var(--glass-border);
+            color: var(--text);
             width: 100%;
-            padding: 1rem 0;
+            padding: 1.5rem 0;
             text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            font-weight: 800;
         }
 
         nav {
             display: flex;
             justify-content: center;
             gap: 1rem;
-            margin: 1rem 0;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
         }
 
         button.nav-btn {
-            background: white;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-            padding: 0.5rem 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(4px);
+            color: var(--text);
+            border: var(--glass-border);
+            padding: 0.75rem 1.5rem;
             border-radius: 20px;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        button.nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
         }
 
         button.nav-btn.active {
             background: var(--primary);
             color: white;
             border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
         }
 
         main {
             width: 90%;
-            max-width: 600px;
+            max-width: 800px;
             flex: 1;
-            padding-bottom: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* Glassmorphism Card Base */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
         }
 
         /* Flashcard Styles */
         .flashcard-container {
             perspective: 1000px;
-            height: 340px; /* Taller for AI buttons */
+            height: 400px;
             cursor: pointer;
             margin-top: 2rem;
             position: relative;
@@ -86,10 +141,9 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.6s;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
             transform-style: preserve-3d;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
+            border-radius: 24px;
         }
 
         .flashcard.flipped {
@@ -106,68 +160,79 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 1.5rem;
+            padding: 2rem;
             box-sizing: border-box;
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            box-shadow: var(--shadow);
         }
 
         .back {
-            background-color: #eff6ff;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
             transform: rotateY(180deg);
-            color: var(--primary-dark);
         }
 
         /* AI Button Styles */
         .ai-btn {
-            background: linear-gradient(135deg, #6366f1, #a855f7);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
             border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
+            padding: 10px 20px;
+            border-radius: 30px;
             font-size: 0.9rem;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 15px;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: transform 0.1s;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s;
+            font-weight: 500;
         }
         
         .ai-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .ai-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
         }
 
         .controls {
             display: flex;
             justify-content: space-between;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
+            gap: 1rem;
         }
 
         .control-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text);
+            border: var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 12px;
             cursor: pointer;
             font-size: 1rem;
+            font-weight: 600;
+            flex: 1;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
         }
 
         /* Quiz Styles */
         .quiz-card {
             background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1rem;
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: var(--glass-border);
+            margin-bottom: 1.5rem;
             transition: all 0.3s;
         }
 
@@ -175,29 +240,39 @@
             display: block;
             width: 100%;
             text-align: left;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            background: white;
+            padding: 1rem 1.5rem;
+            margin: 0.75rem 0;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.5);
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .dark-mode .option-btn {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .option-btn:hover {
-            background-color: #f9fafb;
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateX(5px);
         }
 
         .option-btn.correct {
-            background-color: #dcfce7;
-            border-color: #22c55e;
-            color: #14532d;
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
         }
 
         .option-btn.incorrect {
-            background-color: #fee2e2;
-            border-color: #ef4444;
-            color: #7f1d1d;
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
         }
 
         .hidden {
@@ -205,180 +280,249 @@
         }
 
         .score-display {
-            font-size: 1.25rem;
+            font-size: 1.5rem;
             text-align: center;
-            margin-bottom: 1rem;
-            font-weight: bold;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         /* AI Response Area */
         .ai-response-box {
-            background: #fdf4ff; /* Light purple bg */
-            border: 1px solid #d8b4fe;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-top: 1rem;
-            font-size: 0.9rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
             text-align: left;
-            color: #4c1d95;
+            color: var(--text);
             animation: fadeIn 0.5s;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
+            from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        .loading-dots:after {
-            content: '.';
-            animation: dots 1.5s steps(5, end) infinite;
-        }
-        @keyframes dots {
-            0%, 20% { content: '.'; }
-            40% { content: '..'; }
-            60% { content: '...'; }
-            80%, 100% { content: ''; }
         }
 
         /* Test Mode Styles */
         .test-input-area {
             background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
             margin-top: 1rem;
         }
 
         .test-input {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #d1d5db;
-            border-radius: 8px;
+            padding: 1rem;
+            border: 2px solid rgba(0,0,0,0.1);
+            border-radius: 12px;
             font-size: 1rem;
             font-family: inherit;
             box-sizing: border-box;
-            margin-top: 10px;
+            margin-top: 1rem;
             resize: vertical;
-            min-height: 80px;
+            min-height: 120px;
+            background: rgba(255,255,255,0.5);
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .dark-mode .test-input {
+            background: rgba(0,0,0,0.2);
+            border-color: rgba(255,255,255,0.1);
         }
 
         .test-input:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
         }
 
         .submit-btn {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padding: 1rem 2rem;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 1rem;
-            margin-top: 10px;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
             width: 100%;
-            font-weight: bold;
-            transition: background 0.2s;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.3);
         }
 
         .submit-btn:hover {
             background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(99, 102, 241, 0.4);
         }
 
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-
+        /* Feedback Boxes */
         .feedback-box {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 8px;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
             animation: fadeIn 0.5s;
         }
 
         .feedback-box.correct {
-            background: #dcfce7;
-            border: 2px solid #22c55e;
-            color: #14532d;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
         }
 
         .feedback-box.incorrect {
-            background: #fee2e2;
-            border: 2px solid #ef4444;
-            color: #7f1d1d;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
         }
 
         .feedback-box.partial {
-            background: #fef3c7;
-            border: 2px solid #f59e0b;
-            color: #78350f;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-50%) rotate(15deg);
         }
 
-        /* Rendered AI Content Styles */
-        .ai-response-box p, .feedback-box p {
-            margin: 0.5rem 0;
-        }
-        
-        .ai-response-box ul, .feedback-box ul {
-            margin: 0.5rem 0;
-            padding-left: 1.5rem;
-        }
-        
-        .ai-response-box code, .feedback-box code {
-            background: rgba(0,0,0,0.1);
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
-        
-        
-        .ai-response-box .katex, .feedback-box .katex {
-            font-size: 1.1em;
-        }
-        
-        /* Answers Mode Styles */
-        .quiz-section {
-            margin-bottom: 2.5rem;
-        }
-        
-        .quiz-section h3 {
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
+        /* Answers Mode */
         .answer-item {
+            background: var(--card-bg);
+            border: var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
             margin-bottom: 1.5rem;
-            padding: 1rem;
-            background: var(--bg-light);
-            border-radius: 8px;
-        }
-        
-        .answer-question {
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--text);
-        }
-        
-        .answer-options {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .answer-options li {
-            padding: 0.5rem;
-            margin: 0.25rem 0;
-            border-radius: 4px;
+            backdrop-filter: blur(4px);
         }
         
         .answer-options li.correct {
-            background: #d4edda;
-            color: #155724;
-            font-weight: 600;
-            border-left: 4px solid #28a745;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        /* Match Mode Styles */
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .match-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            min-height: 120px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            box-shadow: var(--shadow);
+            user-select: none;
+            word-break: break-word;
+        }
+
+        .match-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .dark-mode .match-card:hover {
+            background: rgba(55, 65, 81, 0.9);
+        }
+
+        .match-card.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .match-card.matched {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .match-card.wrong {
+            background: var(--error);
+            color: white;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Chat Mode Styles */
+        .chat-msg {
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+        
+        .chat-msg.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+        
+        .chat-msg.ai {
+            background: rgba(255,255,255,0.8);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .dark-mode .chat-msg.ai {
+            background: rgba(55, 65, 81, 0.9);
+            border-color: rgba(255,255,255,0.1);
         }
     </style>
 </head>
@@ -387,12 +531,16 @@
 <header>
     <h1>MREN 318 Study App</h1>
     <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.9;">Powered by Yo Mama ✨</p>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
 </header>
 
 <nav>
     <button class="nav-btn active" onclick="switchMode('flashcards')">Flashcards</button>
     <button class="nav-btn" onclick="switchMode('quiz')">Quiz Mode</button>
     <button class="nav-btn" onclick="switchMode('test')">Test Mode</button>
+    <button class="nav-btn" onclick="switchMode('match')">Match Game</button>
+    <button class="nav-btn" onclick="switchMode('generator')">AI Generator</button>
+    <button class="nav-btn" onclick="switchMode('chat')">AI Chat</button>
     <button class="nav-btn" onclick="switchMode('answers')">Answers</button>
 </nav>
 
@@ -456,6 +604,50 @@
     </div>
     
     <button class="control-btn" style="width:100%; margin-top:20px;" onclick="resetTest()">Restart Test</button>
+</main>
+
+<!-- MATCH MODE -->
+<main id="match-mode" class="hidden">
+    <div class="score-display">
+        Time: <span id="match-timer">0.0</span>s | Best: <span id="match-best">-</span>s
+    </div>
+    <div id="match-grid" class="match-grid">
+        <!-- Cards injected here -->
+    </div>
+    <div id="match-msg" class="score-display hidden" style="margin-top: 2rem; color: var(--success);">All Matched! 🎉</div>
+    <button class="control-btn" style="width:100%; margin-top:20px;" onclick="startMatchGame()">Restart Game</button>
+</main>
+
+<!-- GENERATOR MODE -->
+<main id="generator-mode" class="hidden">
+    <div class="glass-card">
+        <h2 style="margin-top: 0; text-align: center;">AI Flashcard Generator ✨</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 1.5rem;">
+            Paste your notes, a topic, or any text below. AI will create flashcards for you!
+        </p>
+
+        <textarea id="gen-input" class="test-input" placeholder="Paste your study notes here..." style="min-height: 200px;"></textarea>
+
+        <button class="submit-btn" onclick="generateFlashcards()">Generate Flashcards</button>
+
+        <div id="gen-status" class="hidden" style="margin-top: 1rem; text-align: center;"></div>
+    </div>
+</main>
+
+<!-- CHAT MODE -->
+<main id="chat-mode" class="hidden">
+    <div class="glass-card" style="height: 500px; display: flex; flex-direction: column;">
+        <h2 style="margin-top: 0; text-align: center;">Chat with your Deck 💬</h2>
+
+        <div id="chat-history" style="flex: 1; overflow-y: auto; padding: 1rem; background: rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 1rem;">
+            <div class="chat-msg ai">Hello! I've studied your flashcards. Ask me anything about them!</div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="chat-input" class="test-input" style="min-height: 50px; margin-top: 0;" placeholder="Ask a question..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+            <button class="submit-btn" style="width: auto; margin-top: 0;" onclick="sendChatMessage()">Send</button>
+        </div>
+    </div>
 </main>
 
 <!-- ANSWERS MODE -->
@@ -865,6 +1057,10 @@
         document.getElementById('quiz-mode').classList.add('hidden');
         document.getElementById('test-mode').classList.add('hidden');
         document.getElementById('answers-mode').classList.add('hidden');
+        document.getElementById('match-mode').classList.add('hidden');
+        document.getElementById('generator-mode').classList.add('hidden');
+        document.getElementById('chat-mode').classList.add('hidden');
+
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
         
         if(mode === 'flashcards') {
@@ -879,9 +1075,19 @@
             document.getElementById('test-mode').classList.remove('hidden');
             document.querySelectorAll('.nav-btn')[2].classList.add('active');
             updateTestQuestion();
+        } else if(mode === 'match') {
+            document.getElementById('match-mode').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn')[3].classList.add('active');
+            startMatchGame();
+        } else if(mode === 'generator') {
+            document.getElementById('generator-mode').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn')[4].classList.add('active');
+        } else if(mode === 'chat') {
+            document.getElementById('chat-mode').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn')[5].classList.add('active');
         } else if(mode === 'answers') {
             document.getElementById('answers-mode').classList.remove('hidden');
-            document.querySelectorAll('.nav-btn')[3].classList.add('active');
+            document.querySelectorAll('.nav-btn')[6].classList.add('active');
             renderAnswers();
         }
     }
@@ -1139,6 +1345,256 @@ Be strict but fair. The student's answer doesn't need to match word-for-word, bu
         shuffleArray(data);
         updateTestQuestion();
     }
+
+    // --- MATCH MODE LOGIC ---
+    let matchTimer = null;
+    let matchStartTime = 0;
+    let matchSelected = null;
+    let matchesFound = 0;
+
+    function startMatchGame() {
+        const grid = document.getElementById('match-grid');
+        const bestDisplay = document.getElementById('match-best');
+        const msg = document.getElementById('match-msg');
+
+        grid.innerHTML = '';
+        msg.classList.add('hidden');
+        if(matchTimer) clearInterval(matchTimer);
+        matchStartTime = Date.now();
+        matchTimer = setInterval(updateMatchTimer, 100);
+        matchesFound = 0;
+        matchSelected = null;
+
+        const best = localStorage.getItem('matchBestTime');
+        bestDisplay.textContent = best ? parseFloat(best).toFixed(1) : '-';
+
+        // Pick random items (6 pairs)
+        const items = [...data];
+        shuffleArray(items);
+        const gameItems = items.slice(0, 6);
+        const pairsCount = gameItems.length;
+
+        // Create cards (Questions and Answers)
+        let cards = [];
+        gameItems.forEach((item, index) => {
+            cards.push({ id: index, type: 'q', text: item.q, pairId: index });
+            cards.push({ id: index, type: 'a', text: item.a, pairId: index });
+        });
+
+        shuffleArray(cards);
+
+        cards.forEach(card => {
+            const el = document.createElement('div');
+            el.className = 'match-card';
+            el.textContent = card.text;
+            el.dataset.pairId = card.pairId;
+            el.dataset.type = card.type;
+            el.onclick = () => handleMatchCardClick(el);
+            grid.appendChild(el);
+        });
+    }
+
+    function updateMatchTimer() {
+        const elapsed = (Date.now() - matchStartTime) / 1000;
+        document.getElementById('match-timer').textContent = elapsed.toFixed(1);
+    }
+
+    function handleMatchCardClick(el) {
+        if(el.classList.contains('matched') || el === matchSelected) return;
+
+        el.classList.add('selected');
+
+        if(!matchSelected) {
+            matchSelected = el;
+        } else {
+            const card1 = matchSelected;
+            const card2 = el;
+            matchSelected = null;
+
+            // Check match (same pair ID, different types)
+            if(card1.dataset.pairId === card2.dataset.pairId && card1.dataset.type !== card2.dataset.type) {
+                // Match!
+                card1.classList.remove('selected');
+                card2.classList.remove('selected');
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchesFound++;
+
+                if(matchesFound === pairsCount) {
+                    clearInterval(matchTimer);
+                    const elapsed = (Date.now() - matchStartTime) / 1000;
+                    document.getElementById('match-msg').classList.remove('hidden');
+
+                    const currentBest = parseFloat(localStorage.getItem('matchBestTime') || '9999');
+                    if(elapsed < currentBest) {
+                        localStorage.setItem('matchBestTime', elapsed);
+                        document.getElementById('match-best').textContent = elapsed.toFixed(1);
+                    }
+                }
+            } else {
+                // No Match
+                card1.classList.add('wrong');
+                card2.classList.add('wrong');
+                setTimeout(() => {
+                    card1.classList.remove('selected');
+                    card1.classList.remove('wrong');
+                    card2.classList.remove('selected');
+                    card2.classList.remove('wrong');
+                }, 500);
+            }
+        }
+    }
+
+    // --- GENERATOR MODE LOGIC ---
+    async function generateFlashcards() {
+        const input = document.getElementById('gen-input').value.trim();
+        const btn = document.querySelector('#generator-mode .submit-btn');
+        const status = document.getElementById('gen-status');
+
+        if(!input) {
+            alert('Please enter some text first!');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = '✨ Generating Magic...';
+        status.classList.remove('hidden');
+        status.innerHTML = '<span class="loading-dots">Consulting Yo Mama</span>';
+
+        const prompt = `Create a JSON array of flashcard objects based on the following text.
+        Create as many relevant cards as possible from the content (at least 5).
+        Each object must have these exact keys:
+        - "q": The question string
+        - "a": The answer string
+        - "options": An array of 4 strings (including the answer)
+
+        Return ONLY the raw JSON array, no markdown formatting (no \`\`\`json blocks).
+
+        Text to process:
+        ${input.substring(0, 5000)}`;
+
+        try {
+            const result = await callGeminiAPI(prompt, false);
+
+            if(result && result.candidates) {
+                let text = result.candidates[0].content.parts[0].text;
+                // Clean up markdown code blocks if present just in case
+                text = text.replace(/\`\`\`json/g, '').replace(/\`\`\`/g, '').trim();
+
+                try {
+                    const newCards = JSON.parse(text);
+
+                    if(Array.isArray(newCards)) {
+                        data = newCards; // Replace current deck
+                        // Reset all game states
+                        quizScore = 0;
+                        testScore = 0;
+                        testAnswers = [];
+                        currentCard = 0;
+
+                        initApp(); // Re-init app with new data
+                        switchMode('flashcards');
+                        alert(`Success! Generated ${newCards.length} new cards.`);
+                    } else {
+                        throw new Error('AI returned invalid format');
+                    }
+                } catch (parseError) {
+                    console.error("JSON Parse Error:", parseError);
+                    console.log("Raw Text:", text);
+                    throw new Error('Failed to parse AI response. Try again.');
+                }
+            } else {
+                throw new Error('No response from AI');
+            }
+        } catch (e) {
+            console.error(e);
+            status.innerHTML = `<span style="color: var(--error)">Error: ${e.message}. Please try again.</span>`;
+            status.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Generate Flashcards';
+        }
+    }
+
+    // --- CHAT MODE LOGIC ---
+    async function sendChatMessage() {
+        const input = document.getElementById('chat-input');
+        const history = document.getElementById('chat-history');
+        const msg = input.value.trim();
+
+        if(!msg) return;
+
+        // Add User Message
+        const userDiv = document.createElement('div');
+        userDiv.className = 'chat-msg user';
+        userDiv.textContent = msg;
+        history.appendChild(userDiv);
+        history.scrollTop = history.scrollHeight;
+
+        input.value = '';
+        input.disabled = true;
+
+        // Add Loading Message
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'chat-msg ai';
+        loadingDiv.innerHTML = '<span class="loading-dots">...</span>';
+        history.appendChild(loadingDiv);
+        history.scrollTop = history.scrollHeight;
+
+        // Context construction
+        const context = data.map(c => `Q: ${c.q}\nA: ${c.a}`).join('\n\n');
+        const prompt = `You are a helpful study assistant. Answer the user's question based strictly on the following study material context. If the answer isn't in the context, say so but try to help generally.
+
+        Study Material:
+        ${context}
+
+        User Question: ${msg}`;
+
+        try {
+            const result = await callGeminiAPI(prompt, false);
+
+            if(result && result.candidates) {
+                const response = result.candidates[0].content.parts[0].text;
+                loadingDiv.innerHTML = renderMarkdown(response);
+            } else {
+                loadingDiv.textContent = "Sorry, I couldn't reach the AI.";
+            }
+        } catch (e) {
+            loadingDiv.textContent = "Error: " + e.message;
+        }
+
+        input.disabled = false;
+        input.focus();
+        history.scrollTop = history.scrollHeight;
+    }
+
+    // --- THEME HANDLING ---
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.querySelector('.theme-toggle');
+
+        body.classList.toggle('dark-mode');
+
+        if(body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            btn.textContent = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            btn.textContent = '🌙';
+        }
+    }
+
+    function loadTheme() {
+        const theme = localStorage.getItem('theme');
+        const btn = document.querySelector('.theme-toggle');
+        if(theme === 'dark') {
+            document.body.classList.add('dark-mode');
+            if(btn) btn.textContent = '☀️';
+        }
+    }
+
+    // Call loadTheme on startup
+    loadTheme();
 
     initApp();
 </script>
