@@ -1759,10 +1759,17 @@
                 meta.style.fontSize = '0.85rem';
                 meta.style.color = 'var(--text-light)';
                 meta.style.margin = '-0.5rem 0 1rem 0';
-                let metaText = [];
-                if (item.freq) metaText.push(`Frequency: ${item.freq}`);
-                if (item.occurrences) metaText.push(`Occurrences: ${item.occurrences}`);
-                meta.textContent = metaText.join(' | ');
+                let parts = [];
+                if (item.freq) {
+                    parts.push(`Frequency: <strong style="color: var(--primary);">${item.freq}</strong>`);
+                }
+                if (item.occurrences) {
+                    let shorthand = item.occurrences.replace(/(Fall|Winter|Summer|Spring)\s+20(\d{2})/gi, (match, season, year) => {
+                        return season.charAt(0).toUpperCase() + year;
+                    });
+                    parts.push(`Occurrences: ${shorthand}`);
+                }
+                meta.innerHTML = parts.join('<br>');
                 card.appendChild(meta);
             }
 
