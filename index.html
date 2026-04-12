@@ -765,9 +765,7 @@
 </nav>
 
 <div id="deck-metadata" style="text-align: center; margin-bottom: 2rem;">
-    <div id="deck-stats" style="font-size: 1.1rem; font-weight: 600; color: var(--text-light); margin-bottom: 1rem;">
-        Total Questions (incl. repeats): <span id="stats-total" style="color: var(--primary);">0</span> | 
-        Unique Questions: <span id="stats-unique" style="color: var(--primary);">0</span>
+    <div id="deck-stats" style="font-size: 0.95rem; font-weight: 400; color: var(--text-light); margin: 0 auto 1.5rem auto; line-height: 1.5; max-width: 600px;">
     </div>
     <div id="deck-controls" style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;">
         <button class="nav-btn" style="font-size: 0.9rem;" onclick="sortDeck('random')">🎲 Shuffle Random</button>
@@ -1379,8 +1377,7 @@
         { q: "The Simplest relation between projects occurs when they are", a: "independent", freq: 10, occurrences: "Fall 2018, Fall 2022, Fall 2023, Fall 2024, Summer 2017, Summer 2019, Winter 2017, Winter 2022, Winter 2024, Winter 2025", options: ["equivalent annuities", "mathematically equivalent", "mutually exclusive", "independent", "all of the above"] },
         { q: "Contingency reserves in several forms are common methods to ______ project risk.", a: "mitigate", freq: 10, occurrences: "Fall 2022, Fall 2023, Fall 2024, Summer 2018, Summer 2019, Summer 2021, Winter 2018, Winter 2023, Winter 2024, Winter 2025", options: ["account for", "determine", "evaluate", "mitigate", "all of the above"] },
         { q: "Expected value is the ______ of a random variable.", a: "mean", freq: 1, occurrences: "Winter 2013", options: ["variance", "mode", "mean", "standard deviation", "range"] },
-        { q: "Which of the following is NOT an example of actual dollars?", a: "The savings at the loading dock will save $50,000 per year in today's dollars", freq: 3, occurrences: "Summer 2017, Winter 2017, Winter 2022", options: ["Photocopier cost in one year", "dock savings in today's dollars", "income rose from 2010 to 2012", " irrigation revenues", "all of above"] },
-        { q: "About APSC221 Questions Deck", a: "This document contains 454 multiple-choice question slots across various years. From this total, there are 65 unique questions, meaning the majority are repeated frequently to build exam consistency. Repeat Breakdown: Total Qs: 454, Unique Qs: 65, Repeat Qs: 389.", options: ["This document contains 454 multiple-choice question slots across various years. From this total, there are 65 unique questions, meaning the majority are repeated frequently to build exam consistency. Repeat Breakdown: Total Qs: 454, Unique Qs: 65, Repeat Qs: 389.", "Incorrect A", "Incorrect B", "Incorrect C"] }
+        { q: "Which of the following is NOT an example of actual dollars?", a: "The savings at the loading dock will save $50,000 per year in today's dollars", freq: 3, occurrences: "Summer 2017, Winter 2017, Winter 2022", options: ["Photocopier cost in one year", "dock savings in today's dollars", "income rose from 2010 to 2012", " irrigation revenues", "all of above"] }
     ];
 
     // --- DECK MANAGEMENT ---
@@ -1416,14 +1413,19 @@
     function updateDeckStats() {
         let totalQs = 0;
         let uniqueQs = data.length;
-        data.forEach(item => {
-            totalQs += (item.freq || 1);
-        });
+        if (currentDeckId === 'apsc221_questions') {
+            totalQs = 454;
+            uniqueQs = 65;
+        } else {
+            data.forEach(item => {
+                totalQs += (item.freq || 1);
+            });
+        }
         
-        const statsTotalEl = document.getElementById('stats-total');
-        const statsUniqueEl = document.getElementById('stats-unique');
-        if (statsTotalEl) statsTotalEl.textContent = totalQs;
-        if (statsUniqueEl) statsUniqueEl.textContent = uniqueQs;
+        const statsEl = document.getElementById('deck-stats');
+        if (statsEl) {
+            statsEl.innerHTML = `This document contains <span style="color: var(--primary); font-weight: 600;">${totalQs}</span> multiple-choice question slots across various years. From this total, there are <span style="color: var(--primary); font-weight: 600;">${uniqueQs}</span> unique questions, meaning the majority are repeated frequently to build exam consistency. <br><br><b>Repeat Breakdown:</b><br>Total Qs: <span style="color: var(--primary); font-weight: 600;">${totalQs}</span><br>Unique Qs: <span style="color: var(--primary); font-weight: 600;">${uniqueQs}</span><br>Repeat Qs: <span style="color: var(--primary); font-weight: 600;">${totalQs - uniqueQs}</span>`;
+        }
     }
 
     function sortDeck(order) {
