@@ -755,8 +755,8 @@
 </header>
 
 <nav>
-    <button class="nav-btn active" onclick="switchMode('flashcards')">Flashcards</button>
-    <button class="nav-btn" onclick="switchMode('quiz')">Quiz Mode</button>
+    <button class="nav-btn" onclick="switchMode('flashcards')">Flashcards</button>
+    <button class="nav-btn active" onclick="switchMode('quiz')">Quiz Mode</button>
     <button class="nav-btn" onclick="switchMode('test')">Test Mode</button>
     <button class="nav-btn" onclick="switchMode('match')">Match Game</button>
     <button class="nav-btn" onclick="switchMode('generator')">AI Generator</button>
@@ -777,7 +777,7 @@
 </div>
 
 <!-- FLASHCARD MODE -->
-<main id="flashcard-mode">
+<main id="flashcard-mode" class="hidden">
     <div class="score-display">Card <span id="current-card-num">1</span> of <span id="total-cards"></span></div>
     
     <div class="flashcard-container">
@@ -811,7 +811,7 @@
 </main>
 
 <!-- QUIZ MODE -->
-<main id="quiz-mode" class="hidden">
+<main id="quiz-mode">
     <div class="score-display">Score: <span id="score">0</span> / <span id="total-quiz"></span></div>
     <div id="quiz-container">
         <!-- Quiz items injected here -->
@@ -1389,10 +1389,10 @@
         { id: 'new_questions', title: 'New Questions', cards: [...newQuestionsData], date: new Date().toISOString() },
         { id: 'apsc221_questions', title: 'APSC221 Questions', cards: [...apsc221Data], date: new Date().toISOString() }
     ];
-    let currentDeckId = 'default';
+    let currentDeckId = 'apsc221_questions';
 
     // Global data variable now holds the CURRENT deck's cards
-    let data = [...initialData];
+    let data = [...apsc221Data];
 
     let currentCard = 0;
     let quizScore = 0;
@@ -1667,6 +1667,15 @@
         document.getElementById('match-mode').classList.add('hidden');
         document.getElementById('generator-mode').classList.add('hidden');
         document.getElementById('chat-mode').classList.add('hidden');
+
+        const deckControls = document.getElementById('deck-controls');
+        if (deckControls) {
+            if (mode === 'quiz') {
+                deckControls.classList.remove('hidden');
+            } else {
+                deckControls.classList.add('hidden');
+            }
+        }
 
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
         
